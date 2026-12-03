@@ -1,0 +1,29 @@
+{
+  "legacy_root": "legacy_full_scpc",
+  "data_root": "C:/Users/longt/Desktop/ICNLAB/SCPC_DeepSC_Reviewer_Revision_v2/data",
+  "r1_runs_root": "C:/Users/longt/Desktop/ICNLAB/In_Progress/SCPC_DeepSC_R1/src/phase_2/SCPC_DeepSC_R1_Code/runs/r1_finish",
+  "extra_search_roots": ["C:/Users/longt/Desktop/ICNLAB/In_Progress/SCPC_DeepSC_R1/src/phase_1/SCPC_DeepSC_R1_Code/runs/r1/e2_param_matched_v2"],
+  "baseline_root": "C:/Users/longt/Desktop/ICNLAB/SCPC_DeepSC_Reviewer_Revision_v2/src/phase_1/runs/reviewer_revision_final",
+  "input_lock": "C:/Users/longt/Desktop/ICNLAB/In_Progress/SCPC_DeepSC_R1/src/phase_2/SCPC_DeepSC_R1_Code/runs/r1_finish/cp0_input_lock/input_lock.json",
+  "out_root": "C:/Users/longt/Desktop/ICNLAB/In_Progress/SCPC_DeepSC_R2/runs/r2",
+  "r1_reference": {
+    "comment": "R1 test exact match of full SCPC (alpha 0.4, lambda_prot 0), Rayleigh, seed 42, checkpoint sha256 c9d4338f...; used by CP1-c1a",
+    "scpc_Rayleigh_seed42_test_em": {
+      "0": 0.045596842248536815,
+      "5": 0.13624608683816525,
+      "10": 0.23043419082618755,
+      "15": 0.2949503198584456,
+      "20": 0.32312508506873555
+    },
+    "baseline_Rayleigh_seed42_test_em": {
+      "0": 0.03865523342861032,
+      "5": 0.11120185109568531,
+      "10": 0.18020960936436642,
+      "15": 0.22988975091874234,
+      "20": 0.2554784265686675
+    }
+  },
+  "baseline_reference": "R1 phase-1 official evaluation of DeepSC 10.58M, Rayleigh, seed 42 (results/cp0/official_eval_baseline_seed42.json); used by CP1-c1b",
+  "flop_matched": null,
+  "checkpoints": {}
+}

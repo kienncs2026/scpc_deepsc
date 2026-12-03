@@ -1,0 +1,200 @@
+{
+  "legacy_root": "legacy_full_scpc",
+  "data_root": "/home/sudo_user/kiennt/deepsc/data",
+  "r1_runs_root": "/home/sudo_user/kiennt/deepsc/r1_inputs",
+  "extra_search_roots": [],
+  "baseline_root": "/home/sudo_user/kiennt/deepsc/r1_inputs",
+  "input_lock": "/home/sudo_user/kiennt/deepsc/r1_inputs/input_lock.json",
+  "out_root": "/home/sudo_user/kiennt/deepsc/runs/r2",
+  "r1_reference": {
+    "comment": "R1 test exact match of full SCPC (alpha 0.4, lambda_prot 0), Rayleigh, seed 42, checkpoint sha256 c9d4338f...; used by CP1-c1a",
+    "scpc_Rayleigh_seed42_test_em": {
+      "0": 0.045596842248536815,
+      "5": 0.13624608683816525,
+      "10": 0.23043419082618755,
+      "15": 0.2949503198584456,
+      "20": 0.32312508506873555
+    },
+    "baseline_Rayleigh_seed42_test_em": {
+      "0": 0.03865523342861032,
+      "5": 0.11120185109568531,
+      "10": 0.18020960936436642,
+      "15": 0.22988975091874234,
+      "20": 0.2554784265686675
+    }
+  },
+  "baseline_reference": "R1 phase-1 official evaluation of DeepSC 10.58M, Rayleigh, seed 42 (results/cp0/official_eval_baseline_seed42.json); used by CP1-c1b",
+  "flop_matched": null,
+  "checkpoints": {
+    "scpc": {
+      "Rayleigh": {
+        "42": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_full_scpc/a0.4_lp0_seed42/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_full_scpc/a0.4_lp0_seed42/train/calibration.json",
+          "sha256": "c9d4338fdc6003ee32769c85001bef8331953cec6fa508ddc84710bbd099c423"
+        },
+        "43": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_Rayleigh_seed43/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_Rayleigh_seed43/train/calibration.json",
+          "sha256": "f50f77c50c42ce19c3e9a28d94e16a3f73dadf71516b9f6903e93039f2de5038"
+        },
+        "44": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_Rayleigh_seed44/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_Rayleigh_seed44/train/calibration.json",
+          "sha256": "b04f8af7d2ca6ba8a5918f5c660707899e53c1df50ee4fb6681169055c9c6516"
+        },
+        "45": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_Rayleigh_seed45/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_Rayleigh_seed45/train/calibration.json",
+          "sha256": "cbfb669b172c398f867a65f85a62f9008393dd6e98af8537498f6c57c91db6fa"
+        },
+        "46": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_Rayleigh_seed46/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_Rayleigh_seed46/train/calibration.json",
+          "sha256": "4d7251e9419a0e17827d7f4e788e8f350c82eaba4fc3ec5afeeafb8957816da3"
+        }
+      },
+      "AWGN": {
+        "44": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed44/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed44/train/calibration.json",
+          "sha256": "4133eeaa4470407207815c553be4d4acef1bde4b26c89b347bd83bfc7f02a1d7"
+        },
+        "45": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed45/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed45/train/calibration.json",
+          "sha256": "05b26f4ccc7cf4817773771294458e815eeb7a9157eda5f494c97aa644d79ae3"
+        },
+        "46": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed46/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed46/train/calibration.json",
+          "sha256": "07b376b2e8508e33ae955bafea4f1b6023449e990983629b2bc95658a133598c"
+        },
+        "43": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed43/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed43/train/calibration.json",
+          "sha256": "4ea0196ba73443a4526abfc14123ec9388259066125f541593e35083b9def228"
+        },
+        "42": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed42/train/best_model.pt",
+          "calibration": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e3_stageB/a0.4_lp0_AWGN_seed42/train/calibration.json",
+          "sha256": "531b44f4734075b7dde99f3c4951b820cb26312d2d2a5a9ffa289fd8bc6c814c"
+        }
+      }
+    },
+    "pm16": {
+      "Rayleigh": {
+        "43": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e2_param_matched_16p75M/deepsc_pm_L4_d192_dff640_h8_Rayleigh_seed43/train/best_model.pt",
+          "calibration": null,
+          "sha256": "8a8fb2e0acff25d2dc3b8c84a978031d5225ae57d18bddd2b6ff974fe6b58cd1"
+        },
+        "45": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e2_param_matched_16p75M/deepsc_pm_L4_d192_dff640_h8_Rayleigh_seed45/train/best_model.pt",
+          "calibration": null,
+          "sha256": "3ed9df974e0621f74ff690b11d16dbd0bc83b60b64d1fa35125994b3cd386c4c"
+        },
+        "42": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e2_param_matched_16p75M/deepsc_pm_L4_d192_dff640_h8_Rayleigh_seed42/train/best_model.pt",
+          "calibration": null,
+          "sha256": "f0fe0f9a87ac264de8f076e9af2c5d07355cb3accba1d2cd2d8bf4dc9f007bf7"
+        },
+        "46": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e2_param_matched_16p75M/deepsc_pm_L4_d192_dff640_h8_Rayleigh_seed46/train/best_model.pt",
+          "calibration": null,
+          "sha256": "c59066090c15a61ee2a40d7856a7dead99296d91b556c21098ae3ce302b0e4e7"
+        },
+        "44": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/r1_finish/e2_param_matched_16p75M/deepsc_pm_L4_d192_dff640_h8_Rayleigh_seed44/train/best_model.pt",
+          "calibration": null,
+          "sha256": "c0947bb5a8310ffbbe3edfe373ee227a0766610b80e42e485329002e45ec71b8"
+        }
+      }
+    },
+    "pm13": {
+      "Rayleigh": {
+        "42": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/e2_param_matched_v2/deepsc_pm_L4_d160_dff512_h8_Rayleigh_seed42/best_model.pt",
+          "calibration": null,
+          "sha256": "f94f0310b672bfc6239c4a9db23f6e4bddbecd4c401419da2bc5bf18782e63e4"
+        },
+        "43": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/e2_param_matched_v2/deepsc_pm_L4_d160_dff512_h8_Rayleigh_seed43/best_model.pt",
+          "calibration": null,
+          "sha256": "4f7a6150ae91b3c2e44d7d9a84772135213f46f5d73a9e91f1da5245a834a4d0"
+        },
+        "46": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/e2_param_matched_v2/deepsc_pm_L4_d160_dff512_h8_Rayleigh_seed46/best_model.pt",
+          "calibration": null,
+          "sha256": "ff1f77b17712a88baf1e4eae389be788a0f2d598618a5a05778f476830628c44"
+        },
+        "44": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/e2_param_matched_v2/deepsc_pm_L4_d160_dff512_h8_Rayleigh_seed44/best_model.pt",
+          "calibration": null,
+          "sha256": "cb9024538e6763a42ef38a595b391c1783751b10b1b99392267d110be93ad8fa"
+        },
+        "45": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/e2_param_matched_v2/deepsc_pm_L4_d160_dff512_h8_Rayleigh_seed45/best_model.pt",
+          "calibration": null,
+          "sha256": "d45df64b78ff32d694dd629e93354b1e20af2c62c32b2413a10e4401d2d12e0f"
+        }
+      }
+    },
+    "baseline": {
+      "AWGN": {
+        "45": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_AWGN_seed45/best_model.pt",
+          "calibration": null,
+          "sha256": "b2dcd913bf04d4045d9f8656cf2518582afc8ff35b2a12d114281b61025d8a1e"
+        },
+        "42": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_AWGN_seed42/best_model.pt",
+          "calibration": null,
+          "sha256": "e9f5f0e703917eb2c3da45aa35d330532ba38e6804b2cb4ceee3f7c9dbae0340"
+        },
+        "46": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_AWGN_seed46/best_model.pt",
+          "calibration": null,
+          "sha256": "35c4cd5cff84c6585b4c4a5b0f8798e950ec4833c91280ec24e7e8f201336967"
+        },
+        "44": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_AWGN_seed44/best_model.pt",
+          "calibration": null,
+          "sha256": "75e7141b3691bf27298613e92567d7a9b2c0dcbf462a6c5a7d6afed034c1756f"
+        },
+        "43": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_AWGN_seed43/best_model.pt",
+          "calibration": null,
+          "sha256": "8a3711112deb575e7830c65c703579873c019eaae545d6715639bfc66535a932"
+        }
+      },
+      "Rayleigh": {
+        "45": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_Rayleigh_seed45/best_model.pt",
+          "calibration": null,
+          "sha256": "5fcee855882a282fdcfddc224b891bd3b561b046e6e36f88a94801aff6117608"
+        },
+        "46": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_Rayleigh_seed46/best_model.pt",
+          "calibration": null,
+          "sha256": "d4d287f5841e2d27c371b94224df76ea03189882fe51cfc54340fd16da596e22"
+        },
+        "43": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_Rayleigh_seed43/best_model.pt",
+          "calibration": null,
+          "sha256": "5ef72830e549e6cf1ef036fc99f0239dd0a3f3370c03e72c27758dede8e4002d"
+        },
+        "44": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_Rayleigh_seed44/best_model.pt",
+          "calibration": null,
+          "sha256": "1a68b2cb1f2198c1d7be285dfa630829407c1594db9aaab6d7a631b33d2e93cd"
+        },
+        "42": {
+          "checkpoint": "/home/sudo_user/kiennt/deepsc/r1_inputs/reviewer_revision_final/baseline_Rayleigh_seed42/best_model.pt",
+          "calibration": null,
+          "sha256": "3c26e167fff6cee088c8d60fea5b1481cf48b5f5b2fac2771e22e9ba3726de58"
+        }
+      }
+    }
+  }
+}

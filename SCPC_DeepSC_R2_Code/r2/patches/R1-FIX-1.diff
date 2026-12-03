@@ -1,0 +1,58 @@
+--- ../r1_patches/original_v6/model.py	2026-10-01 10:00:11.316286800 +0700
++++ receiver_correction/model.py	2026-10-01 10:00:53.589392100 +0700
+@@ -124,6 +124,7 @@
+         base_logits: torch.Tensor,
+         padding_mask: torch.Tensor | None,
+         random_values: torch.Tensor | None = None,
++        gate_mask: torch.Tensor | None = None,  # R1-FIX-1
+     ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+         if self.corrector is None:
+             probs = torch.softmax(base_logits, dim=-1)
+@@ -145,4 +146,4 @@
+                 "delta_norm": zeros,
+                 "corrected_delta_norm": zeros,
+             }
+-        return self.corrector(base_logits.detach(), padding_mask, random_values)
++        return self.corrector(base_logits.detach(), padding_mask, random_values, gate_mask)
+--- ../r1_patches/original_v6/pipeline.py	2026-10-01 10:00:11.331351500 +0700
++++ receiver_correction/pipeline.py	2026-10-01 10:00:53.589392100 +0700
+@@ -49,7 +49,10 @@
+     memory, channel_aux = model.encode_channel(src, src_mask, snr_db, fixed_state)
+     base_logits = model.base_logits(trg_inp, memory, look_ahead, src_mask)
+     padding_mask = trg_inp.eq(pad_idx)
+-    corrected, corr_aux = model.correct_logits(base_logits, padding_mask, random_values)
++    # R1-FIX-1: gate only the positions that are scored (target != PAD).
++    corrected, corr_aux = model.correct_logits(
++        base_logits, padding_mask, random_values, gate_mask=target.ne(pad_idx)
++    )
+ 
+     batch, length, vocab = corrected.shape
+     corrected_ce_raw = criterion(
+--- ../r1_patches/original_v6/corrector.py	2026-10-01 10:00:11.303284300 +0700
++++ receiver_correction/corrector.py	2026-10-01 10:00:21.623005900 +0700
+@@ -143,7 +143,16 @@
+         base_logits: torch.Tensor,
+         padding_mask: torch.Tensor | None = None,
+         random_values: torch.Tensor | None = None,
++        gate_mask: torch.Tensor | None = None,
+     ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
++        # R1-FIX-1: ``gate_mask`` (True = position may be gated) restricts the
++        # gate, its reference count and rate matching to the positions that the
++        # loss and the metrics score (target != PAD). Attention still uses
++        # ``padding_mask`` only. Without it, the <END>-input position (target =
++        # PAD) was eligible for the random gate but never scored.
++        gate_padding = padding_mask
++        if gate_mask is not None:
++            gate_padding = ~gate_mask if padding_mask is None else (padding_mask | ~gate_mask)
+         confidence, entropy = self.confidence(base_logits)
+         reliability = torch.cat([1.0 - confidence, entropy], dim=-1)
+         if self.config.variant != "confidence_full":
+@@ -152,7 +161,7 @@
+         hidden = self.norm(hidden)
+         encoded = self.encoder(hidden, src_key_padding_mask=padding_mask)
+         delta = self.delta_proj(encoded)
+-        gate, reference = self._gate(confidence, padding_mask, random_values)
++        gate, reference = self._gate(confidence, gate_padding, random_values)
+         corrected = base_logits + gate * delta
+ 
+         actual_count = gate.squeeze(-1).sum(dim=1)

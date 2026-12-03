@@ -1,0 +1,8 @@
+# Phiên bản đã dùng để ra kết quả R2 (Python 3.10.12, Ubuntu 22.04, Quadro GV100, driver 580).
+# torch cài riêng từ index CUDA 12.6 (xem tools/setup_env.sh); GPU Volta (sm_70) KHÔNG dùng được bản cu128/cu130.
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.9
+tqdm==4.70.1
+pytest==9.2.0
+w3lib==2.5.0
